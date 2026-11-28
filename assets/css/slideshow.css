@@ -1,0 +1,188 @@
+:root, [data-bs-theme=dark] {
+  color-scheme: dark;
+  --stage: #070b14;
+  --ink: #f8fafc;
+  --gold-text: #a5b4fc;
+  --cap: linear-gradient(to top, rgba(7, 11, 20, 0.95) 0%, rgba(7, 11, 20, 0.6) 60%, transparent 100%);
+  --ctl: rgba(30, 41, 59, 0.65);
+  --ln: rgba(99, 102, 241, 0.45);
+  --spot: rgba(99, 102, 241, 0.2);
+}
+
+[data-bs-theme=light] {
+  color-scheme: light;
+  --stage: #0f172a;
+  --ink: #f8fafc;
+  --gold-text: #818cf8;
+  --cap: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, transparent 100%);
+  --ctl: rgba(255, 255, 255, 0.2);
+  --ln: rgba(99, 102, 241, 0.4);
+  --spot: rgba(99, 102, 241, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body.show {
+  background: var(--stage);
+  background-color: #070b14;
+  color: var(--ink);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.show::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 40%, var(--spot), transparent 65%);
+  z-index: 1;
+}
+
+/* Slides */
+.slide {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: contain;
+  opacity: 0;
+  z-index: 2;
+  transition: opacity 0.8s ease-in-out;
+}
+
+.slide.on {
+  opacity: 1;
+  animation: sin 1.2s cubic-bezier(.2, .8, .2, 1) both, kb 16s ease-out forwards;
+}
+
+.slide.out {
+  animation: sout 1.2s cubic-bezier(.5, 0, .8, .4) both;
+}
+
+@keyframes sin {
+  from { opacity: 0; transform: perspective(1400px) translateX(8%) rotateY(-20deg) scale(0.9); }
+  to { opacity: 1; transform: perspective(1400px) none; }
+}
+
+@keyframes sout {
+  from { opacity: 1; transform: perspective(1400px) none; }
+  to { opacity: 0; transform: perspective(1400px) translateX(-8%) rotateY(20deg) scale(0.9); }
+}
+
+@keyframes kb {
+  from { transform: scale(1); }
+  to { transform: scale(1.05); }
+}
+
+/* Caption bar */
+.caption {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2.5rem 3rem 1.8rem;
+  background: var(--cap);
+  font-family: 'Playfair Display', Georgia, serif;
+  color: var(--gold-text);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.caption b {
+  font-size: clamp(1.4rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+  animation: capin .8s .2s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.caption small {
+  font-family: 'Inter', sans-serif;
+  color: #94a3b8;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  animation: capin .8s .35s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+@keyframes capin {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Control buttons (top right or bottom) */
+.controls {
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 20;
+  opacity: 0.4;
+  transition: opacity 0.3s ease;
+}
+
+.controls:hover, .controls:focus-within {
+  opacity: 1;
+}
+
+.controls button, .controls a {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--ctl);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--ln);
+  color: #f8fafc;
+  font-size: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  transition: all 0.2s ease;
+}
+
+.controls button:hover, .controls a:hover {
+  background: #6366f1;
+  border-color: #818cf8;
+  box-shadow: 0 0 16px rgba(99, 102, 241, 0.6);
+  transform: translateY(-2px);
+  color: #fff;
+}
+
+/* Empty State */
+.empty {
+  position: fixed;
+  inset: 0;
+  display: none;
+  place-items: center;
+  align-content: center;
+  text-align: center;
+  color: var(--gold-text);
+  z-index: 5;
+}
+
+.empty i {
+  color: #6366f1;
+  margin-bottom: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .slide.on { opacity: 1; }
+}
